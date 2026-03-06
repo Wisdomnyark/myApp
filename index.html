@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <!-- Using Inter font for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="https://ui-avatars.com/api/?name=AD&background=eab308&color=fff&rounded=true" alt="Logo"
+                    class="logo-img">
+                <div class="logo-text">
+                    <h2>ADDOKROM JHS</h2>
+                    <p>BOGORO, ADDOKROM</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active"><a href="#" id="nav-dashboard"><i class="fas fa-border-all"></i> Dashboard</a></li>
+                <li><a href="#" id="nav-students"><i class="fas fa-user-graduate"></i> Students</a></li>
+                <li><a href="#" id="nav-teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                <li><a href="#" id="nav-parents"><i class="fas fa-user-friends"></i> Parents</a></li>
+                <li><a href="#" id="nav-community"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="#" id="nav-sms"><i class="fas fa-sms"></i> Send SMS</a></li>
+                <li><a href="#" id="nav-attendance"><i class="far fa-calendar-check"></i> Attendance</a></li>
+                <li><a href="#" id="nav-reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">MN</div>
+            <div class="user-info">
+                <h4>Michael Kofi Nyarko</h4>
+                <p>System Administrator</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="date-pill" id="current-date">Friday, March 6, 2026</div>
+        </header>
+
+        <!-- VIEW: DASHBOARD -->
+        <div id="view-dashboard" class="view-section active">
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="hero-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>JHS</span>
+                </div>
+                <div class="hero-text">
+                    <h2>ADDOKROM JHS</h2>
+                    <h3>Bogoro, Addokrom — School Management System</h3>
+                    <p>Manage students, teachers, attendance and reports — all in one place.</p>
+                    <small id="hero-date">Friday, March 6, 2026</small>
+                </div>
+            </section>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-label">STUDENTS</div>
+                    <div class="stat-value" id="total-students">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-gray"><i class="fas fa-user-friends"></i></div>
+                    <div class="stat-label">TEACHERS</div>
+                    <div class="stat-value" id="total-teachers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="far fa-calendar-check"></i></div>
+                    <div class="stat-label">STUDENTS PRESENT</div>
+                    <div class="stat-value"><span id="students-present">0</span>/<span
+                            id="students-total-display">0</span></div>
+                    <div class="stat-subtext">today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="far fa-calendar-alt"></i></div>
+                    <div class="stat-label">TEACHERS PRESENT</div>
+                    <div class="stat-value"><span id="teachers-present">0</span>/<span
+                            id="teachers-total-display">0</span></div>
+                    <div class="stat-subtext">today</div>
+                </div>
+            </section>
+
+            <!-- Progress Bar Section -->
+            <section class="attendance-progress">
+                <div class="progress-header">
+                    <div>
+                        <h4>Overall Attendance Rate Today</h4>
+                        <p id="attendance-text">0 of 0 people present</p>
+                    </div>
+                    <div class="progress-pct" id="attendance-pct">0%</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="attendance-bar" style="width: 0%;"></div>
+                </div>
+            </section>
+
+            <!-- Quick Access Section -->
+            <section class="quick-access">
+                <h5>QUICK ACCESS</h5>
+                <div class="quick-grid">
+
+                    <a href="#" class="quick-card q-blue" onclick="navigateTo('view-students')">
+                        <i class="fas fa-user-graduate"></i>
+                        <h4>Students</h4>
+                        <p>Manage student records</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-gray" onclick="navigateTo('view-teachers')">
+                        <i class="fas fa-user-friends"></i>
+                        <h4>Teachers</h4>
+                        <p>Manage teacher info</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-green" onclick="navigateTo('view-attendance')">
+                        <i class="far fa-calendar-check"></i>
+                        <h4>Attendance</h4>
+                        <p>Take daily roll call</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-purple" onclick="navigateTo('view-community')">
+                        <i class="fas fa-comments"></i>
+                        <h4>Community</h4>
+                        <p>School message board</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-blue" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);"
+                        onclick="navigateTo('view-reports')">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>Reports</h4>
+                        <p>Download Excel reports</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-orange" onclick="navigateTo('view-parents')">
+                        <i class="fas fa-user"></i>
+                        <h4>Parents</h4>
+                        <p>Parent & guardian info</p>
+                    </a>
+
+                    <a href="#" class="quick-card q-red" onclick="navigateTo('view-sms')">
+                        <i class="fas fa-comment-alt"></i>
+                        <h4>Send SMS</h4>
+                        <p>Message parents & staff</p>
+                    </a>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: STUDENTS -->
+        <div id="view-students" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <input type="text" id="student-search" placeholder="Search students...">
+                <button class="btn-primary" onclick="openModal('student-modal')"><i class="fas fa-plus"></i> Add
+                    Student</button>
+            </div>
+            <div class="data-table-container">
+                <table class="data-table" id="students-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Class/Grade</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIEW: TEACHERS -->
+        <div id="view-teachers" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <input type="text" id="teacher-search" placeholder="Search teachers...">
+                <button class="btn-primary" onclick="openModal('teacher-modal')"><i class="fas fa-plus"></i> Add
+                    Teacher</button>
+            </div>
+            <div class="data-table-container">
+                <table class="data-table" id="teachers-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIEW: ATTENDANCE -->
+        <div id="view-attendance" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <h3>Record Today's Attendance</h3>
+                <button class="btn-success" onclick="saveAttendance()"><i class="fas fa-save"></i> Save
+                    Attendance</button>
+            </div>
+            <div class="data-table-container">
+                <table class="data-table" id="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Status (Check for Present)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIEW: PARENTS -->
+        <div id="view-parents" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <input type="text" id="parent-search" placeholder="Search parents...">
+                <button class="btn-primary" onclick="openModal('parent-modal')"><i class="fas fa-plus"></i> Add
+                    Parent</button>
+            </div>
+            <div class="data-table-container">
+                <table class="data-table" id="parents-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Parent Name</th>
+                            <th>Child Name</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIEW: COMMUNITY -->
+        <div id="view-community" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <h3>Community Board</h3>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type a message to the community...">
+                    <button class="btn-primary" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i>
+                        Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: REPORTS -->
+        <div id="view-reports" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <h3>School Reports</h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <select id="report-type"
+                        style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); outline: none;">
+                        <option value="students">Students Report</option>
+                        <option value="teachers">Teachers Report</option>
+                    </select>
+                    <button class="btn-primary" onclick="generateReport()">Generate</button>
+                    <button class="btn-success" onclick="alert('Exporting feature coming soon!')"><i
+                            class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <div id="report-content" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    Select a report type and click Generate to view.
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: SMS -->
+        <div id="view-sms" class="view-section" style="display: none;">
+            <div class="action-bar">
+                <h3>Send SMS Message</h3>
+            </div>
+            <div class="data-table-container" style="padding: 20px;">
+                <form id="send-sms-form">
+                    <div class="form-group">
+                        <label>Recipient Group</label>
+                        <select id="sms-group"
+                            style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); outline: none;">
+                            <option value="All Parents">All Parents</option>
+                            <option value="All Teachers">All Teachers</option>
+                            <option value="Specific Class">Specific Class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message Content</label>
+                        <textarea id="sms-text" rows="4"
+                            style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); outline: none;"
+                            placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+
+            <div class="action-bar" style="margin-top: 30px;">
+                <h3>Sent Messages History</h3>
+            </div>
+            <div class="data-table-container">
+                <table class="data-table" id="sms-table">
+                    <thead>
+                        <tr>
+                            <th>Date/Time</th>
+                            <th>Recipient</th>
+                            <th>Message</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modals -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('student-modal')">&times;</span>
+            <h2>Add New Student</h2>
+            <form id="add-student-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="new-student-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Class/Grade</label>
+                    <input type="text" id="new-student-grade" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="teacher-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('teacher-modal')">&times;</span>
+            <h2>Add New Teacher</h2>
+            <form id="add-teacher-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="new-teacher-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="new-teacher-subject" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" id="new-teacher-contact" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Save Teacher</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="parent-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('parent-modal')">&times;</span>
+            <h2>Add New Parent</h2>
+            <form id="add-parent-form">
+                <div class="form-group">
+                    <label>Parent/Guardian Full Name</label>
+                    <input type="text" id="new-parent-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Student (Child) Full Name</label>
+                    <input type="text" id="new-parent-child" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" id="new-parent-contact" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Save Parent</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
